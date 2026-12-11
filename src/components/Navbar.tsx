@@ -1,4 +1,5 @@
 import { Terminal } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 const NAV_LINKS = [
   { href: '#cadena', label: 'Cadena' },
@@ -9,8 +10,33 @@ const NAV_LINKS = [
 ];
 
 export function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+
+  // Transparent at the top of the stage so the glyph field shows through;
+  // solid once scrolled so links stay readable over any section below.
+  useEffect(() => {
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        setScrolled(window.scrollY > 8);
+      });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-[#27272e] bg-transparent backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-50 transition-[background-color,border-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${
+        scrolled ? 'border-b border-[#27272e] bg-[#09090b]/90 backdrop-blur-md' : 'border-b border-transparent bg-transparent'
+      }`}
+    >
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-4">
           <a href="#" className="flex items-center gap-2.5 text-[#f4f4f5] transition-opacity hover:opacity-90">
@@ -49,7 +75,7 @@ export function Navbar() {
             href="#cli"
             className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#3a3a44] bg-[#18181b] px-3 py-1.5 text-xs font-medium text-[#f4f4f5] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-[#3b82f6] hover:bg-[#232329] active:scale-[0.97]"
           >
-            <Terminal className="h-3.5 w-3.5 text-[#a1a1aa]" />
+            <Terminal className="h-3.5 w-3.5 text-[#a1a1aa]" strokeWidth={1.75} />
             <span>cargo run</span>
           </a>
         </div>

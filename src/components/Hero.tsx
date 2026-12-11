@@ -1,7 +1,6 @@
 import { ArrowDown, Cpu, GitBranch, Usb } from 'lucide-react';
 import { useRef } from 'react';
 import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap';
-import GradientASCII from './GradientASCII';
 
 const GITHUB_URL = 'https://github.com/ezerfrlux/L-EFECS';
 
@@ -60,52 +59,10 @@ export function Hero() {
     { scope: heroRef }
   );
 
+  // Transparent ground: the GradientASCII stage field in App.tsx runs
+  // continuously behind the navbar and this content.
   return (
-    <section
-      ref={heroRef}
-      className="relative overflow-hidden border-b border-[#27272e] bg-[#09090b] pt-14 pb-16 sm:pt-20 sm:pb-24"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(59,130,246,0.12),transparent)]"
-      />
-
-      {/* Atmospheric ASCII field: page palette, dimmed and masked so the hero
-          copy keeps its contrast and the preview window stays the focal point. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[30rem] opacity-70 [mask-image:linear-gradient(to_bottom,black_10%,transparent_95%)] sm:h-[34rem]"
-      >
-        <GradientASCII
-          colors={['#2563eb', '#3b82f6', '#8b5cf6', '#f4f4f5']}
-          characters=" L-EFCS"
-          shape="horizon"
-          cellSize={16}
-          density={0.4}
-          glyphOpacity={0.45}
-          gradientOpacity={0.38}
-          glow={0.35}
-          flicker={0.15}
-          softness={0.7}
-          flow={0.6}
-          speed={0.6}
-          grain={0.05}
-          scale={1.1}
-          dpr={1.5}
-          fontFamily="'JetBrains Mono', ui-monospace, monospace"
-          lightMode={false}
-          intro
-          mouseInteraction
-          clickEffect="wave"
-        />
-      </div>
-
-      {/* Scrim under the copy only: the field stays visible to the right of the
-          headline without lowering its contrast. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[30rem] bg-[linear-gradient(100deg,rgba(9,9,11,0.92)_0%,rgba(9,9,11,0.55)_50%,transparent_85%)] [mask-image:linear-gradient(to_bottom,black_70%,transparent)] sm:h-[34rem]"
-      />
+    <section ref={heroRef} className="relative overflow-hidden border-b border-[#27272e] pt-16 pb-16 sm:pt-24 sm:pb-24">
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-3xl">

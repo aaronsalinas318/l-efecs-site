@@ -10,17 +10,17 @@ const NAV_LINKS = [
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-50 border-b border-[#27272e] bg-[#0d0d11]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-[#27272e] bg-transparent backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-4">
           <a href="#" className="flex items-center gap-2.5 text-[#f4f4f5] transition-opacity hover:opacity-90">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#3a3a44] bg-[#18181b]">
+            {/* <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#3a3a44] bg-[#18181b]">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <rect x="2" y="7" width="2.5" height="7" rx="1" fill="#8b5cf6" />
                 <rect x="6.75" y="3" width="2.5" height="11" rx="1" fill="#f97316" />
                 <rect x="11.5" y="5" width="2.5" height="9" rx="1" fill="#3b82f6" />
               </svg>
-            </span>
+            </span> */}
             <span className="font-semibold tracking-tight text-sm sm:text-base">L-EFCS</span>
             <span className="hidden text-xs text-[#a1a1aa] sm:inline">MK-300</span>
           </a>

@@ -6,6 +6,7 @@ import { Navbar } from './components/Navbar';
 import { ReverseEngineeringSection } from './components/ReverseEngineeringSection';
 import { RoadmapFooter } from './components/RoadmapFooter';
 import { SignalChainPlayground } from './components/SignalChainPlayground';
+import { TechWordmarkSection } from './components/TechWordmarkSection';
 
 export function App() {
   return (
@@ -14,6 +15,7 @@ export function App() {
       <Navbar />
       <main className="relative z-10">
         <Hero />
+        <TechWordmarkSection />
         <SignalChainPlayground />
         <FeaturesSection />
         <ReverseEngineeringSection />

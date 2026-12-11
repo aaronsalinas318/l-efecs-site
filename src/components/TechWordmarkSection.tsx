@@ -32,7 +32,7 @@ export function TechWordmarkSection() {
             color="#f4f4f5"
             highlight="Rust"
             highlightColor="#f97316"
-            accentColor="#3b82f6"
+            accentColor="#f97316"
             reveal="letter"
             dashLength={4}
             dashGap={2}
@@ -51,15 +51,15 @@ export function TechWordmarkSection() {
             so the block never shifts layout; hover lifts the logo a touch
             (transform only, disabled under reduced motion). The img's
             intrinsic 460x460 reserves its box before load: zero CLS. */}
-        <div className="mt-10 flex h-28 flex-col items-center justify-center gap-3 sm:mt-12">
+        <div className="-mt-14 flex flex-col items-center gap-4 sm:-mt-20">
           <img
             src="/rust-logo.webp"
             width={460}
             height={460}
             alt="Ferris, el cangrejo de Rust"
-            className="h-12 w-12 object-contain transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 hover:-translate-y-1 sm:h-14 sm:w-14"
+            className="h-40 w-40 object-contain transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 hover:-translate-y-1 sm:h-56 sm:w-56 lg:h-72 lg:w-72"
           />
-          <p className="font-mono text-xs text-[#a1a1aa]">
+          <p className="font-mono text-xs text-[#a1Escrito en Rust con egui y midir. Reemplazo libre de la app Windows M-EFCS: edita los 160 slots por USB-MIDI, reordena la cadena de 11 bloques en vivo e importa capturas NAM A2-Lite e IRs WAV directamente en Linux.a1aa]">
             Escrito en Rust · Cero dependencias pesadas · ALSA MIDI nativo
           </p>
         </div>

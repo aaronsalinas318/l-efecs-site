@@ -23,7 +23,7 @@ export function Hero() {
             data-enter-delay="1"
             className="mt-5 max-w-[65ch] text-base leading-relaxed text-[#a1a1aa] sm:text-lg"
           >
-            Escrito en Rust con <span className="font-mono text-[#f4f4f5]">egui</span> y{' '}
+            Escrito en <span className="font-bold text-[#f97316]">Rust</span> con <span className="font-mono text-[#f4f4f5]">egui</span> y{' '}
             <span className="font-mono text-[#f4f4f5]">midir</span>. Reemplazo libre de la app Windows M-EFCS:
             edita los 160 slots por USB-MIDI, reordena la cadena de 11 bloques en vivo e importa capturas{' '}
             <span className="text-[#f4f4f5]">NAM A2-Lite</span> e <span className="text-[#f4f4f5]">IRs WAV</span>{' '}

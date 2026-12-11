@@ -21,10 +21,10 @@ export function HeroBackdrop() {
         WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 84%, transparent 100%)',
       }}
     >
-      <div className="absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(59,130,246,0.12),transparent)]" />
+      <div className="absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(249,115,22,0.12),transparent)]" />
 
       <GradientASCII
-        colors={['#2563eb', '#3b82f6', '#8b5cf6', '#f4f4f5']}
+        colors={['#9a3412', '#ea580c', '#f97316', '#f4f4f5']}
         characters=" L-EFCS"
         shape="horizon"
         cellSize={16}

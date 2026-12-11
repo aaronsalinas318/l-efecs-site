@@ -32,13 +32,7 @@ export function Navbar() {
   }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${
-        scrolled
-          ? 'border-b border-[#27272e] bg-[#09090b]/85 backdrop-blur-md'
-          : 'border-b border-transparent bg-transparent backdrop-blur-0'
-      }`}
-    >
+  <header className="fixed inset-x-0 top-0 z-50 bg-transparent backdrop-blur-[6px] motion-reduce:backdrop-blur-none">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-4">
           <a href="#" className="flex items-center gap-2.5 text-[#f4f4f5] transition-opacity hover:opacity-90">

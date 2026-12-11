@@ -1,5 +1,4 @@
 import { Terminal } from 'lucide-react';
-import { useEffect, useState } from 'react';
 
 const NAV_LINKS = [
   { href: '#cadena', label: 'Cadena' },
@@ -10,26 +9,6 @@ const NAV_LINKS = [
 ];
 
 export function Navbar() {
-  // Sync init: a mid-page refresh must open frosted, never flash transparent.
-  const [scrolled, setScrolled] = useState(() => window.scrollY > 16);
-
-  // Transparent at the top of the stage so the glyph field shows through;
-  // solid once scrolled so links stay readable over any section below.
-  useEffect(() => {
-    let frame = 0;
-    const onScroll = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        setScrolled(window.scrollY > 16);
-      });
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
 
   return (
   <header className="fixed inset-x-0 top-0 z-50 bg-transparent backdrop-blur-[6px] motion-reduce:backdrop-blur-none">

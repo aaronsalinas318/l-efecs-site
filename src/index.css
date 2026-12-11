@@ -74,11 +74,28 @@
   background: #3a3a44;
 }
 
-/* Hero entrance animation (one-shot on load) */
+/* Scroll reveal: opt-in per group, applied only once the observer is live so
+   the content stays visible without JS. Fades and rises, nothing else. */
+[data-reveal-ready] [data-reveal] {
+  opacity: 0;
+  transform: translateY(var(--reveal-shift, 12px));
+  transition:
+    opacity 380ms var(--ease-out),
+    transform 460ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-revealed] [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero entrance: one shot on load, lead first, supports travel less.
+   Only transform/opacity animate so it stays on the compositor. */
 @keyframes enter-up {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(var(--enter-shift, 14px));
   }
   to {
     opacity: 1;
@@ -86,26 +103,45 @@
   }
 }
 
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 [data-enter] {
-  animation: enter-up 480ms var(--ease-out) both;
+  --enter-shift: 14px;
+  animation: enter-up 520ms var(--ease-out) both;
 }
 
 [data-enter-delay="1"] {
-  animation-delay: 60ms;
+  --enter-shift: 10px;
+  animation-delay: 70ms;
+  animation-duration: 460ms;
 }
 
 [data-enter-delay="2"] {
-  animation-delay: 120ms;
-}
-
-[data-enter-delay="3"] {
-  animation-delay: 180ms;
+  --enter-shift: 8px;
+  animation-delay: 130ms;
+  animation-duration: 440ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
   [data-enter] {
-    animation: none;
+    animation: enter-fade 200ms ease-out both;
+    animation-delay: 0ms;
+    animation-duration: 200ms;
   }
+
+  [data-reveal-ready] [data-reveal] {
+    transform: none;
+    transition: opacity 200ms ease-out;
+    transition-delay: 0ms;
+  }
+
   html {
     scroll-behavior: auto;
   }

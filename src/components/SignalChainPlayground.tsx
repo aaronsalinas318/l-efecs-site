@@ -1,7 +1,42 @@
 import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react';
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { INITIAL_CHAIN, PRESET_SAMPLES, type EffectBlock } from '../data/lefcs';
 import { RotaryKnob } from './RotaryKnob';
+
+/**
+ * Reveals the header once as it scrolls into view. The hidden state is only
+ * applied after mount, so the copy stays visible if JS never runs. Only
+ * transform/opacity transition, and the observer disconnects after one shot.
+ */
+function useScrollReveal() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.dataset.revealed = '';
+      return;
+    }
+
+    root.dataset.revealReady = '';
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting) return;
+        root.dataset.revealed = '';
+        observer.disconnect();
+      },
+      { threshold: 0.35, rootMargin: '0px 0px -8% 0px' }
+    );
+
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
+
+  return rootRef;
+}
 
 export function SignalChainPlayground() {
   const [chain, setChain] = useState<EffectBlock[]>(INITIAL_CHAIN);
@@ -12,6 +47,7 @@ export function SignalChainPlayground() {
   const [bpm, setBpm] = useState<number>(79);
   const [pan, setPan] = useState<number>(0);
   const [dirty, setDirty] = useState<boolean>(false);
+  const headerRef = useScrollReveal();
 
   const selectedIndex = chain.findIndex((b) => b.id === selectedId);
   const selected = chain[selectedIndex] ?? chain[0];
@@ -82,18 +118,33 @@ export function SignalChainPlayground() {
   return (
     <section id="cadena" className="border-b border-[#27272e] bg-[#0d0d11] py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div
+          ref={headerRef}
+          className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+        >
           <div>
-            <h2 className="text-2xl font-bold text-[#f4f4f5] sm:text-3xl">
+            <h2
+              data-reveal
+              style={{ '--reveal-delay': '0ms' } as CSSProperties}
+              className="text-2xl font-bold text-[#f4f4f5] sm:text-3xl"
+            >
               Cadena de señal de 11 bloques en vivo
             </h2>
-            <p className="mt-2 max-w-[65ch] text-sm text-[#a1a1aa] sm:text-base">
+            <p
+              data-reveal
+              style={{ '--reveal-delay': '70ms', '--reveal-shift': '8px' } as CSSProperties}
+              className="mt-2 max-w-[65ch] text-sm text-[#a1a1aa] sm:text-base"
+            >
               Haz clic en un bloque para editar sus perillas, doble clic para activar o poner en bypass, y
               reordena la ruta de señal como en el edit buffer de 448 bytes del MK-300.
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div
+            data-reveal
+            style={{ '--reveal-delay': '140ms', '--reveal-shift': '0px' } as CSSProperties}
+            className="flex items-center gap-2"
+          >
             {PRESET_SAMPLES.map((preset) => (
               <button
                 key={preset.slot}

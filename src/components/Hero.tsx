@@ -1,4 +1,4 @@
-import { ArrowDown, GitBranch, Usb } from 'lucide-react';
+import { GitBranch } from 'lucide-react';
 
 const GITHUB_URL = 'https://github.com/ezerfrlux/L-EFECS';
 

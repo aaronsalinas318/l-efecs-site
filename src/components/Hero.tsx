@@ -1,100 +1,69 @@
 import { ArrowDown, Cpu, GitBranch, Usb } from 'lucide-react';
-import { useLayoutEffect, useRef } from 'react';
+import { useRef } from 'react';
+import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap';
 
 const GITHUB_URL = 'https://github.com/ezerfrlux/L-EFECS';
 
-/**
- * Scroll-linked settle for the app preview.
- *
- * The shell measures the layout position and is never transformed; the inner
- * window carries the motion, so the progress reading can't feed back into
- * itself. Styles are written on the node (no per-frame React renders), and the
- * window latches once settled so scrolling back up doesn't undo the reveal.
- */
-function usePreviewSettle() {
-  const shellRef = useRef<HTMLDivElement>(null);
-  const frameRef = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    const shell = shellRef.current;
-    const frame = frameRef.current;
-    if (!shell || !frame) return;
-
-    const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let raf = 0;
-    let settled = false;
-
-    const settle = () => {
-      frame.style.opacity = '1';
-      frame.style.transform = 'none';
-      frame.style.willChange = '';
-    };
-
-    const schedule = () => {
-      if (!raf) raf = requestAnimationFrame(measure);
-    };
-
-    const measure = () => {
-      raf = 0;
-      if (settled) return;
-
-      const viewport = window.innerHeight;
-      const { top } = shell.getBoundingClientRect();
-      const progress = Math.min(1, Math.max(0, (viewport - top) / (viewport * 0.75)));
-      const eased = 1 - Math.pow(1 - progress, 3);
-
-      if (eased >= 0.999) {
-        settled = true;
-        settle();
-        window.removeEventListener('scroll', schedule);
-        return;
-      }
-
-      frame.style.opacity = (0.35 + eased * 0.65).toFixed(3);
-      frame.style.transform = `translate3d(0, ${((1 - eased) * 28).toFixed(2)}px, 0) scale(${(
-        0.985 +
-        eased * 0.015
-      ).toFixed(4)})`;
-      frame.style.willChange = 'transform, opacity';
-    };
-
-    const onMotionChange = () => {
-      if (!reduceQuery.matches) return;
-      if (raf) cancelAnimationFrame(raf);
-      raf = 0;
-      settled = true;
-      settle();
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-    };
-
-    if (reduceQuery.matches) {
-      settled = true;
-      settle();
-    } else {
-      measure();
-      window.addEventListener('scroll', schedule, { passive: true });
-      window.addEventListener('resize', schedule);
-    }
-
-    reduceQuery.addEventListener('change', onMotionChange);
-
-    return () => {
-      if (raf) cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-      reduceQuery.removeEventListener('change', onMotionChange);
-    };
-  }, []);
-
-  return [shellRef, frameRef] as const;
-}
-
 export function Hero() {
-  const [previewShellRef, previewFrameRef] = usePreviewSettle();
+  const heroRef = useRef<HTMLElement>(null);
+  const previewFrameRef = useRef<HTMLDivElement>(null);
+
+  // Scroll-linked settle for the app preview. Only transform/opacity animate,
+  // the shell keeps its layout box, and useGSAP scopes + reverts everything.
+  useGSAP(
+    () => {
+      const frame = previewFrameRef.current;
+      if (!frame) return;
+
+      const mm = gsap.matchMedia();
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.fromTo(
+          frame,
+          {
+            opacity: 0.35,
+            y: 32,
+            scale: 0.97,
+            rotateX: 3,
+            transformPerspective: 1200,
+            transformOrigin: '50% 100%',
+          },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            rotateX: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: frame,
+              start: 'top 95%',
+              end: 'top 50%',
+              scrub: 0.45,
+            },
+          }
+        );
+      });
+
+      // Fonts change the height of the copy above, which would offset the
+      // cached start/end of the trigger. Recompute once they have loaded.
+      let alive = true;
+      document.fonts?.ready.then(() => {
+        if (alive) ScrollTrigger.refresh();
+      });
+
+      return () => {
+        alive = false;
+        mm.revert();
+      };
+    },
+    { scope: heroRef }
+  );
 
   return (
-    <section className="relative overflow-hidden border-b border-[#27272e] bg-[#09090b] pt-14 pb-16 sm:pt-20 sm:pb-24">
+    <section
+      ref={heroRef}
+      className="relative overflow-hidden border-b border-[#27272e] bg-[#09090b] pt-14 pb-16 sm:pt-20 sm:pb-24"
+    >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(59,130,246,0.12),transparent)]"
@@ -174,7 +143,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div ref={previewShellRef} className="mt-12">
+        <div className="mt-12">
           <div
             ref={previewFrameRef}
             className="overflow-hidden rounded-2xl border border-[#3a3a44] bg-[#0d0d11] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.85)]"

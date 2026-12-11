@@ -1,4 +1,6 @@
-import { ArrowDown, Cpu, Usb } from 'lucide-react';
+import { ArrowDown, Cpu, GitBranch, Usb } from 'lucide-react';
+
+const GITHUB_URL = 'https://github.com/ezerfrlux/L-EFECS';
 
 export function Hero() {
   return (
@@ -35,20 +37,34 @@ export function Hero() {
               className="inline-flex items-center gap-2 rounded-[10px] border border-[#3b82f6] bg-[#3b82f6] px-4 py-2.5 text-sm font-medium text-white transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[#2563eb] active:scale-[0.97]"
             >
               <span>Probar cadena interactiva</span>
-              <ArrowDown className="h-4 w-4" />
+              <ArrowDown className="h-4 w-4" strokeWidth={1.75} />
             </a>
 
             <a
               href="#ingenieria"
               className="inline-flex items-center gap-2 rounded-[10px] border border-[#3a3a44] bg-[#18181b] px-4 py-2.5 text-sm font-medium text-[#f4f4f5] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-[#3b82f6] hover:bg-[#232329] active:scale-[0.97]"
             >
-              <Cpu className="h-4 w-4 text-[#f97316]" />
+              <Cpu className="h-4 w-4 text-[#f97316]" strokeWidth={1.75} />
               <span>Ingeniería inversa v76</span>
             </a>
 
-            <div className="ml-0 flex items-center gap-4 text-xs text-[#a1a1aa] sm:ml-3">
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Ver el código fuente de L-EFCS en GitHub (se abre en una pestaña nueva)"
+              className="group inline-flex items-center gap-2 rounded-[10px] border border-[#3a3a44] bg-[#18181b] px-4 py-2.5 text-sm font-medium text-[#f4f4f5] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-[#3b82f6] hover:bg-[#232329] active:scale-[0.97]"
+            >
+              <GitBranch
+                className="h-4 w-4 text-[#a1a1aa] transition-[transform,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-px group-hover:text-[#f4f4f5]"
+                strokeWidth={1.75}
+              />
+              <span>Ver en GitHub</span>
+            </a>
+
+            <div className="flex w-full items-center gap-4 text-xs text-[#a1a1aa] lg:ml-3 lg:w-auto">
               <span className="inline-flex items-center gap-1.5">
-                <Usb className="h-3.5 w-3.5 text-[#22c55e]" />
+                <Usb className="h-3.5 w-3.5 text-[#22c55e]" strokeWidth={1.75} />
                 ALSA USB-MIDI
               </span>
               <span className="font-mono tabular-nums">359 modelos · 160 slots</span>

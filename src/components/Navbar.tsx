@@ -37,7 +37,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-[#a1a1aa] transition-colors duration-150 hover:text-[#f4f4f5]"
+              className="inline-flex items-center text-sm text-[#a1a1aa] transition-colors duration-150 hover:text-[#f4f4f5]"
             >
               {link.label}
             </a>

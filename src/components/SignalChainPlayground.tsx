@@ -363,13 +363,19 @@ export function SignalChainPlayground() {
                 <button
                   type="button"
                   onClick={() => toggleBlock(selected.id)}
-                  className={`rounded-full border px-3 py-1 font-mono text-xs font-medium transition-[background-color,border-color,transform] duration-150 active:scale-[0.97] ${
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-medium transition-[background-color,border-color,transform] duration-150 active:scale-[0.97] ${
                     selected.enabled
                       ? 'border-[#f97316]/50 bg-[#f97316]/15 text-[#f4f4f5]'
                       : 'border-[#3a3a44] bg-[#0d0d11] text-[#a1a1aa]'
                   }`}
                 >
-                  ● {selected.enabled ? 'ACTIVO' : 'BYPASS'}
+                  <span
+                    aria-hidden="true"
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      selected.enabled ? 'bg-[#f97316]' : 'bg-[#52525b]'
+                    }`}
+                  />
+                  {selected.enabled ? 'ACTIVO' : 'BYPASS'}
                 </button>
               </div>
 

@@ -12,6 +12,9 @@ export interface TechTextProps {
   fontSize?: number;
   letterSpacing?: number;
   color?: string;
+  /** Substring whose glyphs render in `highlightColor` (fill + dashed outline). */
+  highlight?: string;
+  highlightColor?: string;
   accentColor?: string;
   align?: TechTextAlign;
   reach?: number;

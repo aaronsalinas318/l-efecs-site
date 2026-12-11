@@ -1,68 +1,13 @@
-import { ArrowDown, Cpu, GitBranch, Usb } from 'lucide-react';
-import { useRef } from 'react';
-import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap';
+import { ArrowDown, GitBranch, Usb } from 'lucide-react';
 
 const GITHUB_URL = 'https://github.com/ezerfrlux/L-EFECS';
 
 export function Hero() {
-  const heroRef = useRef<HTMLElement>(null);
-  const previewFrameRef = useRef<HTMLDivElement>(null);
-
-  // Scroll-linked settle for the app preview. Only transform/opacity animate,
-  // the shell keeps its layout box, and useGSAP scopes + reverts everything.
-  useGSAP(
-    () => {
-      const frame = previewFrameRef.current;
-      if (!frame) return;
-
-      const mm = gsap.matchMedia();
-
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.fromTo(
-          frame,
-          {
-            opacity: 0.35,
-            y: 32,
-            scale: 0.97,
-            rotateX: 3,
-            transformPerspective: 1200,
-            transformOrigin: '50% 100%',
-          },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            rotateX: 0,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: frame,
-              start: 'top 95%',
-              end: 'top 50%',
-              scrub: 0.45,
-            },
-          }
-        );
-      });
-
-      // Fonts change the height of the copy above, which would offset the
-      // cached start/end of the trigger. Recompute once they have loaded.
-      let alive = true;
-      document.fonts?.ready.then(() => {
-        if (alive) ScrollTrigger.refresh();
-      });
-
-      return () => {
-        alive = false;
-        mm.revert();
-      };
-    },
-    { scope: heroRef }
-  );
-
   // Fixed navbar overlays the top; the GradientASCII stage in App.tsx fills
   // this 100svh section behind both the navbar and the bottom-anchored copy.
+  // The app screenshot lives in AppPreviewSection, below the wordmark band.
   return (
-    <section ref={heroRef} className="relative overflow-hidden border-b border-[#27272e]">
+    <section className="relative overflow-hidden border-b border-[#27272e]">
       {/* 100svh stage: field fills the viewport, copy anchored to its bottom. */}
       <div className="relative mx-auto flex min-h-svh w-full max-w-6xl flex-col justify-end px-4 pt-14 pb-12 sm:px-6 sm:pb-16">
         <div className="max-w-3xl">
@@ -86,7 +31,7 @@ export function Hero() {
           </p>
 
           <div data-enter data-enter-delay="2" className="mt-8 flex flex-wrap items-center gap-3">
-            <a
+            {/* <a
               href="#cadena"
               className="group inline-flex items-center gap-2 rounded-[10px] border border-[#3b82f6] bg-[#3b82f6] px-4 py-2.5 text-sm font-medium text-white transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[#2563eb] active:scale-[0.97]"
             >
@@ -95,15 +40,15 @@ export function Hero() {
                 className="h-4 w-4 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-y-0.5"
                 strokeWidth={1.75}
               />
-            </a>
+            </a> */}
 
-            <a
+            {/* <a
               href="#ingenieria"
               className="group inline-flex items-center gap-2 rounded-[10px] border border-[#3a3a44] bg-[#18181b] px-4 py-2.5 text-sm font-medium text-[#f4f4f5] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-[#3b82f6] hover:bg-[#232329] active:scale-[0.97]"
             >
               <Cpu className="h-4 w-4 text-[#f97316]" strokeWidth={1.75} />
               <span>Ingeniería inversa v76</span>
-            </a>
+            </a> */}
 
             <a
               href={GITHUB_URL}
@@ -116,17 +61,17 @@ export function Hero() {
                 className="h-4 w-4 text-[#a1a1aa] transition-[transform,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-px group-hover:text-[#f4f4f5]"
                 strokeWidth={1.75}
               />
-              <span>Ver en GitHub</span>
+              <span>Repositorio Github</span>
             </a>
 
             <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#a1a1aa] lg:ml-3 lg:w-auto">
-              <span className="group inline-flex items-center gap-1.5 transition-colors duration-150 hover:text-[#f4f4f5]">
+              {/* <span className="group inline-flex items-center gap-1.5 transition-colors duration-150 hover:text-[#f4f4f5]">
                 <Usb
                   className="h-3.5 w-3.5 text-[#22c55e] transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110"
                   strokeWidth={1.75}
                 />
                 ALSA USB-MIDI
-              </span>
+              </span> */}
               <span className="inline-flex items-center gap-1.5 font-mono tabular-nums transition-colors duration-150 hover:text-[#f4f4f5]">
                 359 modelos
                 <span aria-hidden="true" className="text-[#52525b]">
@@ -138,30 +83,7 @@ export function Hero() {
           </div>
         </div>
       </div>
-
-      <div className="relative mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 sm:pb-24">
-          <div
-            ref={previewFrameRef}
-            className="overflow-hidden rounded-2xl border border-[#3a3a44] bg-[#0d0d11] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.85)]"
-          >
-            <div className="flex items-center justify-between border-b border-[#27272e] bg-[#141418] px-4 py-2.5">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#3a3a44]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#3a3a44]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#3a3a44]" />
-              </div>
-              <span className="font-mono text-xs text-[#a1a1aa]">l-efcs — M-VAVE MK-300 (ALSA MIDI 1)</span>
-              <span className="font-mono text-xs text-[#22c55e]">MIT</span>
-            </div>
-            <img
-              src="/screenshot.png"
-              width={1920}
-              height={1200}
-              alt="Interfaz gráfica de L-EFCS mostrando la cadena de 11 bloques, lista de 160 presets y perillas del amplificador"
-              className="block h-auto w-full select-none"
-            />
-          </div>
-        </div>
     </section>
   );
 }
+

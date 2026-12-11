@@ -40,6 +40,8 @@ const TechText = ({
   fontSize = 150,
   letterSpacing = -0.05,
   color = 'currentColor',
+  highlight = '',
+  highlightColor = '#f97316',
   accentColor = 'currentColor',
   align = 'center',
   reach = 200,
@@ -76,6 +78,8 @@ const TechText = ({
       fontSize,
       letterSpacing,
       color,
+      highlight,
+      highlightColor,
       accentColor,
       align,
       reach,
@@ -155,7 +159,24 @@ const TechText = ({
     const palette = s => {
       const current = getComputedStyle(container).color || '#000000';
       const pick = value => (!value || INHERIT.test(String(value).trim()) ? current : value);
-      return { ink: pick(s.color), accent: pick(s.accentColor) };
+      // Highlight range: every occurrence of `highlight` inside `text`, by
+      // glyph index (spaces skipped), so 'Rust' can ink orange while the
+      // rest stays in the primary color — fill sprite and dashed outline.
+      const pickIndex = Array.from(s.text || '')
+        .map((ch, i) => (ch.trim() ? i : -1))
+        .filter(i => i >= 0);
+      const ranges = [];
+      if (s.highlight) {
+        const needle = Array.from(s.highlight);
+        for (let start = s.text.indexOf(s.highlight); start >= 0; start = s.text.indexOf(s.highlight, start + 1)) {
+          const lo = pickIndex[start];
+          const hi = pickIndex[start + needle.length - 1];
+          if (lo != null && hi != null) ranges.push([lo, hi]);
+        }
+      }
+      const inkFor = index =>
+        ranges.some(([lo, hi]) => index >= lo && index <= hi) ? pick(s.highlightColor) : pick(s.color);
+      return { ink: pick(s.color), accent: pick(s.accentColor), inkFor };
     };
 
     const setFont = (target, s, size) => {
@@ -198,7 +219,7 @@ const TechText = ({
       return { image, left, top };
     };
 
-    const ensureLayout = (s, ink) => {
+    const ensureLayout = (s, ink, inkFor) => {
       const key = [
         s.text,
         family(s),
@@ -207,6 +228,8 @@ const TechText = ({
         s.letterSpacing,
         s.align,
         ink,
+        s.highlight,
+        s.highlightColor,
         s.dashLength,
         s.dashGap,
         s.strokeWidth,
@@ -293,6 +316,7 @@ const TechText = ({
         };
         const kept = previous[glyphs.length];
         const sameGlyph = kept?.char === char && kept.index === i;
+        const glyphInk = inkFor ? inkFor(i) : ink;
         glyphs.push({
           ...base,
           offset: sameGlyph ? kept.offset : { x: 0, y: 0 },
@@ -302,8 +326,8 @@ const TechText = ({
           cells: null,
           assembled: 0,
           index: i,
-          fill: sprite(s, next, base, false, ink),
-          dashes: sprite(s, next, base, true, ink)
+          fill: sprite(s, next, base, false, glyphInk),
+          dashes: sprite(s, next, base, true, glyphInk)
         });
       });
       if (dragging >= 0 && glyphs[dragging]?.index !== previous[dragging]?.index) dragging = -1;
@@ -697,8 +721,8 @@ const TechText = ({
       }
       const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
       last = now;
-      const { ink, accent } = palette(s);
-      const view = ensureLayout(s, ink);
+      const { ink, accent, inkFor } = palette(s);
+      const view = ensureLayout(s, ink, inkFor);
       const damping = 2 * Math.sqrt(SPRING) * (1 - clamp01(s.bounce) * 0.96);
 
       if (s.intro !== introKind) {

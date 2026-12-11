@@ -1,3 +1,4 @@
+import { AppPreviewSection } from './components/AppPreviewSection';
 import { CliSection } from './components/CliSection';
 import { FeaturesSection } from './components/FeaturesSection';
 import { Hero } from './components/Hero';
@@ -16,6 +17,7 @@ export function App() {
       <main className="relative z-10">
         <Hero />
         <TechWordmarkSection />
+        <AppPreviewSection />
         <SignalChainPlayground />
         <FeaturesSection />
         <ReverseEngineeringSection />

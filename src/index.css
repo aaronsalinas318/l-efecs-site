@@ -31,6 +31,8 @@
     color: var(--text);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
+    /* Fixed h-14 navbar: anchor jumps land below it, not under it. */
+    scroll-padding-top: 3.5rem;
     color-scheme: dark;
   }
 

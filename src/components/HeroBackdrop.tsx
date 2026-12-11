@@ -1,21 +1,24 @@
 import GradientASCII from './GradientASCII';
 
 /**
- * The one atmospheric field for the top stage (navbar + hero).
+ * The one atmospheric field for the 100svh top stage (fixed navbar + hero).
  *
- * Brighter up top behind the navbar, dimmed behind the headline column by the
- * left scrim (keeping copy contrast effortless), and masked out before the app
- * preview so the screenshot sits on the flat #09090b ground. Purely decorative:
- * pointer-events-none and aria-hidden everywhere, no interactive surface.
+ * Fills the first viewport behind the fixed navbar and the bottom-anchored
+ * hero copy, fading out at the stage's bottom edge into the flat #09090b
+ * ground the preview window sits on below the fold. Scrims: a nav-band shade
+ * under the transparent navbar, a left scrim over just the copy zone at the
+ * bottom (field stays alive in the upper screen), and a bottom band so the
+ * CTA row keeps effortless contrast. Purely decorative: pointer-events-none
+ * and aria-hidden everywhere, no interactive surface.
  */
 export function HeroBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[42rem] overflow-hidden sm:h-[46rem]"
+      className="pointer-events-none absolute inset-x-0 top-0 z-0 h-svh min-h-[36rem] overflow-hidden"
       style={{
-        maskImage: 'linear-gradient(to bottom, black 0%, black 42%, transparent 78%)',
-        WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 42%, transparent 78%)',
+        maskImage: 'linear-gradient(to bottom, black 0%, black 84%, transparent 100%)',
+        WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 84%, transparent 100%)',
       }}
     >
       <div className="absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(59,130,246,0.12),transparent)]" />
@@ -46,8 +49,12 @@ export function HeroBackdrop() {
       {/* Nav band: keeps links crisp over the brighter glyph field. */}
       <div className="absolute inset-x-0 top-0 h-28 bg-[linear-gradient(to_bottom,rgba(9,9,11,0.55),transparent)]" />
 
-      {/* Headline column: field stays alive to the right, dark behind the copy. */}
-      <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(9,9,11,0.92)_0%,rgba(9,9,11,0.55)_50%,transparent_85%)]" />
+      {/* Copy zone: darkens only the bottom-anchored block, fading upward so
+          the upper field stays open. */}
+      <div className="absolute inset-x-0 bottom-0 h-[26rem] bg-[linear-gradient(100deg,rgba(9,9,11,0.92)_0%,rgba(9,9,11,0.55)_50%,transparent_85%)] [mask-image:linear-gradient(to_bottom,transparent,black_45%)]" />
+
+      {/* Bottom band: CTA row sits on darkened glyphs. */}
+      <div className="absolute inset-x-0 bottom-0 h-[16rem] bg-[linear-gradient(to_top,rgba(9,9,11,0.6),transparent)]" />
     </div>
   );
 }

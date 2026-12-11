@@ -10,7 +10,8 @@ const NAV_LINKS = [
 ];
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+  // Sync init: a mid-page refresh must open frosted, never flash transparent.
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 16);
 
   // Transparent at the top of the stage so the glyph field shows through;
   // solid once scrolled so links stay readable over any section below.
@@ -20,10 +21,9 @@ export function Navbar() {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        setScrolled(window.scrollY > 8);
+        setScrolled(window.scrollY > 16);
       });
     };
-    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
@@ -32,11 +32,7 @@ export function Navbar() {
   }, []);
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition-[background-color,border-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${
-        scrolled ? 'border-b border-[#27272e] bg-[#09090b]/90 backdrop-blur-md' : 'border-b border-transparent bg-transparent'
-      }`}
-    >
+  <header className="fixed inset-x-0 top-0 z-50 bg-transparent backdrop-blur-[6px] motion-reduce:backdrop-blur-none">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-4">
           <a href="#" className="flex items-center gap-2.5 text-[#f4f4f5] transition-opacity hover:opacity-90">

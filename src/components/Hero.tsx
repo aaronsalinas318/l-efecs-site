@@ -59,12 +59,12 @@ export function Hero() {
     { scope: heroRef }
   );
 
-  // Transparent ground: the GradientASCII stage field in App.tsx runs
-  // continuously behind the navbar and this content.
+  // Fixed navbar overlays the top; the GradientASCII stage in App.tsx fills
+  // this 100svh section behind both the navbar and the bottom-anchored copy.
   return (
-    <section ref={heroRef} className="relative overflow-hidden border-b border-[#27272e] pt-16 pb-16 sm:pt-24 sm:pb-24">
-
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+    <section ref={heroRef} className="relative overflow-hidden border-b border-[#27272e]">
+      {/* 100svh stage: field fills the viewport, copy anchored to its bottom. */}
+      <div className="relative mx-auto flex min-h-svh w-full max-w-6xl flex-col justify-end px-4 pt-14 pb-12 sm:px-6 sm:pb-16">
         <div className="max-w-3xl">
           <h1
             data-enter
@@ -137,8 +137,9 @@ export function Hero() {
             </div>
           </div>
         </div>
+      </div>
 
-        <div className="mt-12">
+      <div className="relative mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 sm:pb-24">
           <div
             ref={previewFrameRef}
             className="overflow-hidden rounded-2xl border border-[#3a3a44] bg-[#0d0d11] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.85)]"
@@ -161,7 +162,6 @@ export function Hero() {
             />
           </div>
         </div>
-      </div>
     </section>
   );
 }

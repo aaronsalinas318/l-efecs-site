@@ -1,4 +1,3 @@
-import { Cpu, MousePointer2 } from 'lucide-react';
 import TechText from './TechText';
 
 /**
@@ -14,10 +13,10 @@ export function TechWordmarkSection() {
   return (
     <section id="stack" className="relative overflow-hidden border-b border-[#27272e] bg-[#09090b]">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-        <div className="flex items-center justify-center gap-2 font-mono text-xs tracking-[0.18em] text-[#a1a1aa] uppercase">
+        {/* <div className="flex items-center justify-center gap-2 font-mono text-xs tracking-[0.18em] text-[#a1a1aa] uppercase">
           <Cpu className="h-3.5 w-3.5 text-[#3b82f6]" strokeWidth={1.75} aria-hidden="true" />
           <span>Hardware MK-300 · software Rust</span>
-        </div>
+        </div> */}
 
         <h2 className="sr-only">MK-300 X Rust</h2>
 
@@ -47,20 +46,32 @@ export function TechWordmarkSection() {
           />
         </div>
 
-        {/* Rust logo + technical caption. Fixed height reserves the space,
-            so the block never shifts layout; hover lifts the logo a touch
-            (transform only, disabled under reduced motion). The img's
-            intrinsic 460x460 reserves its box before load: zero CLS. */}
+        {/* Rust + Linux logos angled apart: tight pair, tops rotated outward
+            (left -5deg, right +5deg) so the figures lean toward each other
+            like a bow. The Linux mark is portrait (250x297): its intrinsic
+            ratio is declared and the box uses w-auto so object-contain has
+            no side letterboxing and the space is reserved before load (zero
+            CLS). Hover lifts both (transform only, disabled under reduced
+            motion). */}
         <div className="-mt-14 flex flex-col items-center gap-4 sm:-mt-20">
-          <img
-            src="/rust-logo.webp"
-            width={460}
-            height={460}
-            alt="Ferris, el cangrejo de Rust"
-            className="h-40 w-40 object-contain transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 hover:-translate-y-1 sm:h-56 sm:w-56 lg:h-72 lg:w-72"
-          />
-          <p className="font-mono text-xs text-[#a1Escrito en Rust con egui y midir. Reemplazo libre de la app Windows M-EFCS: edita los 160 slots por USB-MIDI, reordena la cadena de 11 bloques en vivo e importa capturas NAM A2-Lite e IRs WAV directamente en Linux.a1aa]">
-            Escrito en Rust · Cero dependencias pesadas · ALSA MIDI nativo
+          <div className="flex items-center justify-center -space-x-6 sm:-space-x-8 lg:-space-x-10">
+            <img
+              src="/rust-logo.webp"
+              width={460}
+              height={460}
+              alt="Ferris, el cangrejo de Rust"
+              className="h-40 w-40 -rotate-5 object-contain transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none motion-reduce:hover:-translate-y-0 motion-reduce:hover:-rotate-5 hover:-translate-y-1 hover:-rotate-6 sm:h-56 sm:w-56 lg:h-72 lg:w-72"
+            />
+            <img
+              src="/linux-logo.webp"
+              width={250}
+              height={297}
+              alt="Logo de Linux, Tux el pingüino"
+              className="h-40 w-auto rotate-5 object-contain transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:rotate-5 hover:-translate-y-1 hover:rotate-6 sm:h-64 lg:h-[16rem]"
+            />
+          </div>
+          <p className="font-mono text-xs text-[#a1a1aa]">
+            Escrito en Rust,  Cero dependencias pesadas,  ALSA MIDI nativo
           </p>
         </div>
 
@@ -70,10 +81,10 @@ export function TechWordmarkSection() {
             nativo escrito en <span className="font-mono text-[#f4f4f5]">Rust</span>: protocolo SysEx
             reverseingenierizado, ALSA USB-MIDI y 359 modelos sin salir de Linux.
           </p>
-          <p className="inline-flex items-center gap-1.5 font-mono text-xs text-[#52525b]">
+          {/* <p className="inline-flex items-center gap-1.5 font-mono text-xs text-[#52525b]">
             <MousePointer2 className="h-3.5 w-3.5 text-[#3b82f6]" strokeWidth={1.75} aria-hidden="true" />
             Pasa el cursor, arrastra una letra o haz clic para patearla
-          </p>
+          </p> */}
         </div>
       </div>
     </section>
